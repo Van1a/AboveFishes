@@ -1,0 +1,58 @@
+{
+  "note": "bite and reel values are estimates; minRange locks a zone for rods with a shorter range",
+  "bite": {
+    "minSeconds": 2.5,
+    "maxSeconds": 6,
+    "hookSeconds": 2
+  },
+  "reel": {
+    "safeHalfWidth": 0.15,
+    "safeHalfWidthPerPower": 0.03,
+    "safeHalfWidthMax": 0.24,
+    "powerTimeExponent": 0.5,
+    "minSeconds": 4,
+    "tierStrength": [
+      0.7,
+      0.85,
+      1,
+      1.15,
+      1.3
+    ]
+  },
+  "minRange": {
+    "lake": 0,
+    "deep": 40,
+    "shallow": 0,
+    "pier": 40
+  },
+  "pearls": [
+    {
+      "name": "Pearl",
+      "quality": "Baroque",
+      "chance": 0.6,
+      "coins": 3000,
+      "color": "#d9d2c4"
+    },
+    {
+      "name": "PearlA",
+      "quality": "Lustrous",
+      "chance": 0.3,
+      "coins": 5000,
+      "color": "#bfe3ff"
+    },
+    {
+      "name": "PearlAA",
+      "quality": "Radiant",
+      "chance": 0.09,
+      "coins": 10000,
+      "color": "#d3b4ff"
+    },
+    {
+      "name": "PearlAAA",
+      "quality": "Flawless",
+      "chance": 0.01,
+      "coins": 25000,
+      "color": "#ffd45c"
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+[
+  {
+    "name": "Marlin",
+    "image": "images/Fishes/marlin.webp",
+    "coins": 1500,
+    "tier": 5,
+    "xp": 75,
+    "reelSeconds": 18,
+    "predator": true
+  },
+  {
+    "name": "King Salmon",
+    "image": "images/Fishes/king-salmon.webp",
+    "coins": 750,
+    "tier": 4,
+    "xp": 50,
+    "reelSeconds": 13,
+    "predator": true
+  },
+  {
+    "name": "Dragon Fish",
+    "image": "images/Fishes/dragon-fish.webp",
+    "coins": 500,
+    "tier": 4,
+    "xp": 45,
+    "reelSeconds": 12,
+    "predator": true
+  },
+  {
+    "name": "Oyster",
+    "image": "images/Fishes/oyster.webp",
+    "coins": 350,
+    "tier": 3,
+    "xp": 20,
+    "reelSeconds": 8,
+    "predator": false
+  },
+  {
+    "name": "Angel Fish",
+    "image": "images/Fishes/angel-fish.webp",
+    "coins": 250,
+    "tier": 3,
+    "xp": 22,
+    "reelSeconds": 9,
+    "predator": false
+  },
+  {
+    "name": "Tilapia",
+    "image": "images/Fishes/tilapia.webp",
+    "coins": 150,
+    "tier": 3,
+    "xp": 18,
+    "reelSeconds": 9,
+    "predator": false
+  },
+  {
+    "name": "Northern Pike",
+    "image": "images/Fishes/northern-pike.webp",
+    "coins": 100,
+    "tier": 2,
+    "xp": 14,
+    "reelSeconds": 6,
+    "predator": true
+  },
+  {
+    "name": "Walleye Fish",
+    "image": "images/Fishes/walleye-fish.webp",
+    "coins": 75,
+    "tier": 2,
+    "xp": 12,
+    "reelSeconds": 5,
+    "predator": true
+  },
+  {
+    "name": "Crayfish",
+    "image": "images/Fishes/crayfish.webp",
+    "coins": 50,
+    "tier": 2,
+    "xp": 10,
+    "reelSeconds": 5,
+    "predator": false
+  },
+  {
+    "name": "Carp",
+    "image": "images/Fishes/carp.webp",
+    "coins": 35,
+    "tier": 2,
+    "xp": 8,
+    "reelSeconds": 6,
+    "predator": false
+  },
+  {
+    "name": "Lake Trout",
+    "image": "images/Fishes/lake-trout.webp",
+    "coins": 25,
+    "tier": 1,
+    "xp": 7,
+    "reelSeconds": 3,
+    "predator": true
+  },
+  {
+    "name": "Mudskipper",
+    "image": "images/Fishes/mudskipper.webp",
+    "coins": 20,
+    "tier": 1,
+    "xp": 6,
+    "reelSeconds": 2.5,
+    "predator": false
+  },
+  {
+    "name": "Guppy Fish",
+    "image": "images/Fishes/guppy-fish.webp",
+    "coins": 15,
+    "tier": 1,
+    "xp": 5,
+    "reelSeconds": 2,
+    "predator": false
+  },
+  {
+    "name": "Gold Fish",
+    "image": "images/Fishes/gold-fish.webp",
+    "coins": 10,
+    "tier": 1,
+    "xp": 4,
+    "reelSeconds": 2,
+    "predator": false
+  },
+  {
+    "name": "Shrimp",
+    "image": "images/Fishes/shrimp.webp",
+    "coins": 5,
+    "tier": 1,
+    "xp": 3,
+    "reelSeconds": 1.5,
+    "predator": false
+  }
+]

@@ -1,0 +1,162 @@
+{
+  "image": "images/map.webp",
+  "width": 1475,
+  "height": 1066,
+  "tierColors": [ "#b8c6d6", "#6ee7a0", "#5cc8ff", "#c79bff", "#ffd45c" ],
+  "zones": {
+    "lake": {
+      "name": "Lake",
+      "color": "#c2379f",
+      "pinSize": 56,
+      "weights": {
+        "Tilapia": 5,
+        "Northern Pike": 6,
+        "Walleye Fish": 9,
+        "Crayfish": 12,
+        "Carp": 18,
+        "Lake Trout": 30,
+        "Shrimp": 25
+      },
+      "spots": [
+        { "fish": "Tilapia", "x": 790, "y": 250 },
+        { "fish": "Northern Pike", "x": 858, "y": 385 },
+        { "fish": "Walleye Fish", "x": 995, "y": 370 },
+        { "fish": "Crayfish", "x": 945, "y": 540 },
+        { "fish": "Carp", "x": 625, "y": 665 },
+        { "fish": "Lake Trout", "x": 745, "y": 690 },
+        { "fish": "Shrimp", "x": 390, "y": 550 }
+      ],
+      "focus": [ 180, 230, 900, 590 ],
+      "label": [ 876, 487 ]
+    },
+    "deep": {
+      "name": "Deep",
+      "color": "#3d5afe",
+      "pinSize": 56,
+      "weights": { "Marlin": 0.12, "King Salmon": 0.9, "Angel Fish": 4, "Tilapia": 6, "Lake Trout": 25, "Shrimp": 30 },
+      "spots": [
+        { "fish": "Marlin", "x": 540, "y": 395 },
+        { "fish": "King Salmon", "x": 626, "y": 395 },
+        { "fish": "Angel Fish", "x": 712, "y": 395 },
+        { "fish": "Tilapia", "x": 540, "y": 500 },
+        { "fish": "Lake Trout", "x": 626, "y": 500 },
+        { "fish": "Shrimp", "x": 712, "y": 500 }
+      ]
+    },
+    "shallow": {
+      "name": "Shallow",
+      "color": "#1f9d2f",
+      "pinSize": 32,
+      "weights": { "Carp": 12, "Mudskipper": 20, "Guppy Fish": 30, "Gold Fish": 35, "Shrimp": 45 },
+      "spots": [
+        { "fish": "Carp", "x": 562, "y": 211 },
+        { "fish": "Mudskipper", "x": 622, "y": 211 },
+        { "fish": "Guppy Fish", "x": 682, "y": 211 },
+        { "fish": "Gold Fish", "x": 590, "y": 259 },
+        { "fish": "Shrimp", "x": 654, "y": 259 },
+        { "fish": "Carp", "x": 321, "y": 409 },
+        { "fish": "Mudskipper", "x": 344, "y": 372 },
+        { "fish": "Guppy Fish", "x": 385, "y": 355 },
+        { "fish": "Gold Fish", "x": 409, "y": 318 },
+        { "fish": "Shrimp", "x": 450, "y": 301 },
+        { "fish": "Carp", "x": 902, "y": 335 },
+        { "fish": "Mudskipper", "x": 921, "y": 296 },
+        { "fish": "Guppy Fish", "x": 961, "y": 276 },
+        { "fish": "Gold Fish", "x": 981, "y": 236 },
+        { "fish": "Shrimp", "x": 1020, "y": 217 },
+        { "fish": "Carp", "x": 274, "y": 485 },
+        { "fish": "Mudskipper", "x": 261, "y": 544 },
+        { "fish": "Guppy Fish", "x": 249, "y": 602 },
+        { "fish": "Gold Fish", "x": 216, "y": 501 },
+        { "fish": "Shrimp", "x": 203, "y": 564 },
+        { "fish": "Carp", "x": 312, "y": 705 },
+        { "fish": "Mudskipper", "x": 367, "y": 728 },
+        { "fish": "Guppy Fish", "x": 422, "y": 752 },
+        { "fish": "Gold Fish", "x": 319, "y": 760 },
+        { "fish": "Shrimp", "x": 378, "y": 785 },
+        { "fish": "Carp", "x": 591, "y": 795 },
+        { "fish": "Mudskipper", "x": 646, "y": 818 },
+        { "fish": "Guppy Fish", "x": 701, "y": 842 },
+        { "fish": "Gold Fish", "x": 598, "y": 850 },
+        { "fish": "Shrimp", "x": 657, "y": 875 },
+        { "fish": "Carp", "x": 945, "y": 745 },
+        { "fish": "Mudskipper", "x": 1015, "y": 725 },
+        { "fish": "Guppy Fish", "x": 1085, "y": 745 },
+        { "fish": "Gold Fish", "x": 975, "y": 858 },
+        { "fish": "Shrimp", "x": 1055, "y": 865 }
+      ]
+    },
+    "pier": {
+      "name": "Pier Dock",
+      "color": "#d98324",
+      "pinSize": 46,
+      "weights": { "Dragon Fish": 0.7, "Oyster": 1.2, "Crayfish": 18, "Mudskipper": 25, "Guppy Fish": 18, "Shrimp": 35 },
+      "spots": [
+        { "fish": "Dragon Fish", "x": 985, "y": 625 },
+        { "fish": "Oyster", "x": 1045, "y": 645 },
+        { "fish": "Crayfish", "x": 1105, "y": 625 },
+        { "fish": "Mudskipper", "x": 838, "y": 740 },
+        { "fish": "Guppy Fish", "x": 838, "y": 805 },
+        { "fish": "Shrimp", "x": 838, "y": 868 }
+      ]
+    }
+  },
+  "lakeOutline": "165,510 215,420 330,310 400,225 500,155 640,140 750,130 800,95 890,95 960,120 1040,165 1100,205 1095,300 1060,385 955,440 970,480 1045,495 1100,575 1185,650 1185,740 1110,830 1100,860 1090,745 955,740 950,690 915,690 930,890 840,935 720,900 680,850 620,885 560,875 520,825 440,840 330,790 200,710 150,610",
+  "obstacles": ["916,680 964,680 964,736 1096,736 1112,952 928,952"],
+  "areas": [
+    {
+      "zone": "pier",
+      "label": [ 1062, 590 ],
+      "points": "798,585 1138,585 1138,939 798,939"
+    },
+    {
+      "zone": "deep",
+      "label": [ 626, 325 ],
+      "points": "465,323 787,323 787,607 465,607"
+    },
+    {
+      "zone": "shallow",
+      "label": [ 622, 170 ],
+      "points": "519,170 726,170 726,284 519,284"
+    },
+    {
+      "zone": "shallow",
+      "label": [ 356, 322 ],
+      "points": "441,262 478,305 320,439 284,397"
+    },
+    {
+      "zone": "shallow",
+      "label": [ 928, 243 ],
+      "points": "992,182 1045,235 919,360 867,307"
+    },
+    {
+      "zone": "shallow",
+      "label": [ 266, 436 ],
+      "points": "214,428 319,450 275,653 170,630"
+    },
+    {
+      "zone": "shallow",
+      "label": [ 382, 694 ],
+      "points": "286,654 477,737 437,832 245,753"
+    },
+    {
+      "zone": "shallow",
+      "label": [ 661, 784 ],
+      "points": "534,728 789,833 745,939 490,834"
+    },
+    {
+      "zone": "shallow",
+      "label": [ 1001, 795 ],
+      "points": "819,614 955,614 955,652 1124,652 1124,939 877,939 877,715 819,715"
+    }
+  ],
+  "recommendations": {
+    "title": "Recommended Fishing Areas for Oyster and Other Fish at Pier Dock",
+    "zone": "pier",
+    "featured": "Oyster",
+    "spots": [
+      { "x": 1141, "y": 583 },
+      { "x": 842, "y": 955 }
+    ]
+  }
+}
