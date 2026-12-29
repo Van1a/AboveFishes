@@ -19,12 +19,18 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .pin img{width:86%;height:86%;object-fit:contain;pointer-events:none}
 .pin span{position:absolute;top:100%;left:50%;transform:translate(-50%,2px);width:max-content;max-width:calc(var(--d)*1.7);font-size:calc(var(--d)*.23);line-height:1.1;font-weight:800;text-align:center;padding:.15em .45em;border-radius:.6em;background:#0b1a2ed9;pointer-events:none}
 #pins.far .pin span,#pins.mid .pin.shallow span{display:none}
-#pins.far .zone{font-size:11px;padding:2px 8px}
+#pins.far .zone{font-size:10px;gap:5px;padding:2px 7px 2px 2px}
 .pin:hover i,.pin:focus-visible i,.pin.on i{transform:scale(1.18)}
 .pin.on{z-index:2}
 .pin.on i{box-shadow:0 0 0 4px #ffe27a,0 0 22px 6px #ffd54a}
 .pin.dim{opacity:.28}
-.zone{z-index:3;translate:-50% -50%;white-space:nowrap;font-size:13px;font-weight:900;letter-spacing:.03em;padding:4px 11px;border-radius:99px;background:var(--c);border:2px solid #fff;text-shadow:0 1px 2px #0009;box-shadow:0 3px 10px #0007}
+.zone{z-index:3;translate:-50% -50%;white-space:nowrap;display:flex;align-items:center;gap:6px;padding:3px 9px 3px 3px;border-radius:7px;background:#fffffff2;border:1px solid var(--c);color:#14304f;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;text-shadow:none;box-shadow:0 2px 6px #0a2a4a40}
+.zone .ic{box-sizing:content-box;width:11px;height:11px;padding:3px;border-radius:4px;color:#fff;background:var(--c);-webkit-mask:none;mask:none;display:grid;place-items:center}
+.zone .ic::before{content:"";width:11px;height:11px;background:#fff;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
+.ic-zone-shallow{--icon:url(../images/icon/zone-shallow.svg)}
+.ic-zone-deep{--icon:url(../images/icon/zone-deep.svg)}
+.ic-zone-lake{--icon:url(../images/icon/zone-lake.svg)}
+.ic-zone-pier{--icon:url(../images/icon/zone-pier.svg)}
 #tools{position:fixed;right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));display:flex;flex-direction:column;gap:2px;padding:4px;border-radius:16px;background:#0b1a2ef2;border:1px solid #ffffff1f;box-shadow:0 6px 20px #0006;z-index:7;transition:right .3s}
 #tools button{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;transition:background .2s,transform .12s}
 #tools button:hover{background:#ffffff17}
@@ -69,7 +75,7 @@ h3{font-size:13px;margin:14px 4px 6px}
 .rec .badge{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fff3b0,#ffbe2e);border:2px solid #fff;box-shadow:0 2px 8px #0009;display:grid;place-items:center;transition:transform .18s}
 .rec .badge img{width:80%;height:80%;object-fit:contain;pointer-events:none}
 .rec .badge .ic{position:absolute;right:-30%;top:-30%;width:66%;height:66%;color:#ffd45c;filter:drop-shadow(0 1px 2px #000)}
-.rec small{position:absolute;left:50%;top:calc(100% + 3px);translate:-50% 0;white-space:nowrap;padding:2px 6px;border-radius:99px;background:#0b1a2ee6;color:#ffe08a;font-size:9px;font-weight:800;pointer-events:none}
+.rec small{position:absolute;left:50%;top:calc(100% + 3px);translate:-50% 0;white-space:nowrap;padding:2px 6px;border-radius:99px;background:#fffffff2;border:1px solid #e9a21a;color:#7a4d00;text-shadow:none;font-size:9px;font-weight:800;pointer-events:none}
 #pins.far .rec small{display:none}
 .rec:hover .badge,.rec:focus-visible .badge,.rec.on .badge{transform:scale(1.2)}
 @keyframes ripple{from{transform:scale(1);opacity:.9}70%,to{transform:scale(1.8);opacity:0}}
@@ -78,8 +84,8 @@ h3{font-size:13px;margin:14px 4px 6px}
 .note{font-size:11px;color:#7f97b3;margin-top:10px;text-align:center}
 @media(min-width:720px),(orientation:landscape) and (max-height:500px){#card{left:auto;right:14px;top:14px;bottom:14px;width:320px;max-height:none;transform:translateX(115%)}body.panel #tools{right:348px}body.panel #filter{right:404px}.hero{height:170px}}
 .zone,.rec{transition:opacity .2s,visibility .2s,translate .2s}
-.zone{font-size:12px;padding:3px 10px;border-width:1.5px}
-.zone:active{scale:.92}
+
+.zone:active>*{scale:.92}
 body.nofish .pin,body.noarea .zone,body.noarea .area,body.norec .rec{opacity:0;visibility:hidden;pointer-events:none}
 @keyframes pop{from{opacity:0;scale:.3}}
 @keyframes rise{from{opacity:0;translate:0 10px}}
@@ -93,7 +99,7 @@ body.nofish .pin,body.noarea .zone,body.noarea .area,body.norec .rec{opacity:0;v
 #body>*{animation:rise .3s backwards}
 #body>:nth-child(2){animation-delay:.03s}#body>:nth-child(3){animation-delay:.06s}#body>:nth-child(4){animation-delay:.09s}#body>:nth-child(5){animation-delay:.12s}#body>:nth-child(n+6){animation-delay:.15s}
 #card{transition:transform .35s cubic-bezier(.2,.9,.3,1),visibility .35s}
-@media(max-width:600px),(max-height:500px){.zone{font-size:10px;padding:2px 7px}#pins.far .zone{font-size:9px;padding:1px 6px}#card .row{padding:5px 8px}}
+@media(max-width:600px),(max-height:500px){.zone,#pins.far .zone{font-size:8.5px;letter-spacing:.06em;gap:4px;padding:2px 5px 2px 2px}.zone .ic{width:9px;height:9px;padding:2px}.zone .ic::before{width:9px;height:9px}#card .row{padding:5px 8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 .rodcard{background:#ffffff0d;border:1px solid #ffffff14;border-radius:14px;padding:10px;margin-top:8px}
 .rodcard img{display:block;width:100%;height:58px;object-fit:contain;background:radial-gradient(closest-side,#ffffff1f,transparent);margin-bottom:6px}
@@ -260,3 +266,27 @@ img.coin{width:14px;height:14px;vertical-align:-2px}
 .about{margin:0 0 10px;padding:8px 10px;border-radius:11px;background:#ffffff0d;border:1px solid #ffffff17;font-size:12px;line-height:1.45;color:#c5d8ee;text-align:left}
 .about b{color:#fff}
 @media(min-width:720px){#pins.far .rec small{display:block}}
+.zone[data-zone="pier"]{translate:-72% -50%}
+@media(max-width:600px){.zone[data-zone="pier"]{translate:-88% -50%}}
+/* zone names: plain icon and text, no plate */
+.zone,#pins.far .zone{background:none;border:0;box-shadow:none;padding:4px;color:#fff;text-shadow:0 0 3px #06223f,0 1px 2px #06223f,0 0 8px #06223fcc}
+.zone .ic,.zone .ic::before{width:14px;height:14px}
+.zone .ic{padding:0;background:none;filter:drop-shadow(0 0 1px #06223f) drop-shadow(0 1px 2px #06223f)}
+.zone .ic::before{display:block;background:#fff}
+.rec small{background:none;border:0;padding:0;color:#fff;text-shadow:0 0 3px #06223f,0 1px 2px #06223f,0 0 8px #06223f}
+@media(max-width:600px),(max-height:500px){.zone .ic,.zone .ic::before{width:11px;height:11px}}
+/* hovered or open zone: its name lights up */
+.zone{transition:opacity .2s,visibility .2s,translate .2s,color .18s}
+.zone>*{transition:scale .18s}
+.zone.hot{color:#ffe566;z-index:4}
+.zone.hot>*{scale:1.25}
+.zone.hot span{margin-inline:6px}
+.zone.hot .ic::before{background:#ffe566}
+.zone.cool{opacity:.45}
+/* startled fish */
+.zap{position:absolute;inset:0;pointer-events:none}
+.pin .zap svg{position:absolute;left:50%;top:50%;width:calc(var(--d)*.26);height:calc(var(--d)*.52);margin:calc(var(--d)*-.26) 0 0 calc(var(--d)*-.13);overflow:visible;fill:none;stroke:#ffe23d;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 1px #5a3a00) drop-shadow(0 0 1px #5a3a00)}
+.zap b{position:absolute;right:-12%;top:-78%;font-size:max(16px,calc(var(--d)*.62));font-weight:900;line-height:1;color:#ffe23d;-webkit-text-stroke:1.5px #6b3f00}
+.zap em{position:absolute;inset:0;border-radius:50%;border:2px solid #fff}
+body.noarea .zone.cool{opacity:0}
+.pin:has(.zap){z-index:5}

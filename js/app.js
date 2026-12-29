@@ -1,5 +1,6 @@
 /* All content lives in /api/*.json - edit those files, not this one. */
 import {startSwimming} from "./swim.js?v=9";
+import {shock} from "./shock.js?v=19";
 import {startPlay} from "./play.js?v=13";
 
 const load=async n=>{const r=await fetch(`api/${n}.json`,{cache:"no-cache"});if(!r.ok)throw new Error(`api/${n}.json: ${r.status}`);return r.json()};
@@ -27,7 +28,7 @@ let s=1,x=0,y=0,min=.2,max=6,anim=0,selected=null;
 function shape(tag,key,attrs){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);
   e.setAttribute("class","area "+key);e.style.setProperty("--c",ZONES[key].color);e.dataset.zone=key;svg.append(e)}
 function chip(k,[px,py],i){
-  const b=document.createElement("button");b.className="zone";b.textContent=ZONES[k].name;b.dataset.zone=k;b.style.setProperty("--c",ZONES[k].color);
+  const b=document.createElement("button");b.className="zone";b.innerHTML=`<i class="ic ic-zone-${k}" aria-hidden="true"></i><span>${ZONES[k].name}</span>`;b.dataset.zone=k;b.style.setProperty("--c",ZONES[k].color);
   if(i!==undefined)b.dataset.area=i;pins.append(b);items.push({el:b,x:px,y:py});
 }
 shape("polygon","lake",{points:MAP.lakeOutline});
@@ -108,9 +109,12 @@ let hoverZone=null,openZone=null,chosen=null;
 function spotlight(){
   const k=chosen?null:hoverZone||openZone;
   document.querySelectorAll(".pin").forEach(p=>{p.classList.toggle("lit",p.dataset.zone===k);p.classList.toggle("faded",!!k&&p.dataset.zone!==k)});
+  document.querySelectorAll(".zone").forEach(z=>{z.classList.toggle("hot",z.dataset.zone===k);z.classList.toggle("cool",!!k&&z.dataset.zone!==k)});
 }
 view.addEventListener("pointerover",e=>{if(e.pointerType!=="mouse"||P.size)return;
   const k=e.target.closest("[data-zone]")?.dataset.zone||null;if(k!==hoverZone){hoverZone=k;spotlight()}});
+view.addEventListener("pointerover",e=>{const pin=e.pointerType==="mouse"&&!P.size&&e.target.closest(".pin");
+  if(pin&&!pin.contains(e.relatedTarget))shock(pin)});
 view.addEventListener("pointerleave",()=>{hoverZone=null;spotlight()});
 function mark(name,k){
   chosen=name||null;openZone=name?null:k||null;spotlight();
@@ -159,7 +163,7 @@ function tap(el){
   if(!t)return close();
   if("rec" in t.dataset) showRec(t);
   else if(t.dataset.fish){
-    zone=t.dataset.zone;select(t.dataset.fish);
+    zone=t.dataset.zone;select(t.dataset.fish);shock(t);
     const it=items.find(i=>i.el===t),ns=clamp(Math.max(s,1.5)),wide=isWide();
     fly(ns,(innerWidth-(wide?340:0))/2-it.x*ns,innerHeight*(wide?.5:.24)-it.y*ns);
   } else showZone(t.dataset.zone,true,t.dataset.area);
