@@ -1,7 +1,7 @@
 /* All content lives in /api/*.json - edit those files, not this one. */
 import {startSwimming} from "./swim.js?v=9";
 import {shock} from "./shock.js?v=19";
-import {startSnap} from "./snap.js?v=23";
+import {startSnap} from "./snap.js?v=24";
 import {startDex} from "./dex.js?v=23";
 import {startPlay} from "./play.js?v=23";
 

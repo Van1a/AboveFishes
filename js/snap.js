@@ -41,9 +41,8 @@ export function startSnap({MAP,items,TIER}){
     const t=await load("images/metadata/thumbnail.jpg?v=2"), w=h*t.width/t.height;
     c.save();c.beginPath();c.roundRect?c.roundRect(x,y,w,h,18):c.rect(x,y,w,h);c.clip();c.drawImage(t,x,y,w,h);c.restore();
     const tx=x+w+28;
-    text(c,"ABOVE Fishing Map",tx,y+h*.34,38,"#fff",900);
-    text(c,SITE,tx,y+h*.55,26,"#8fe0ff",700);
-    text(c,"Fan-made guide",tx,y+h*.73,22,"#9fb6d1",600);
+    text(c,"ABOVE Fishing Map",tx,y+h*.42,38,"#fff",900);
+    text(c,SITE,tx,y+h*.62,26,"#8fe0ff",700);
   }
 
   /* ---------- one fish ---------- */
