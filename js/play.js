@@ -60,7 +60,7 @@ export async function startPlay(MAP,fishList,RODS){
             <ellipse cx="110" cy="164" rx="86" ry="9" fill="#0006"/>
             <g class="glow"><ellipse cx="110" cy="106" rx="88" ry="12"/></g>
             <g class="base"><path fill="#5f3ea8" d="M18 108L44 148 78 162 144 162 180 146 202 108 160 100 60 100Z"/><path fill="#7b55c9" d="M18 108L60 120 160 120 202 108 180 146 144 132 78 132 44 148Z"/><path fill="#f7a072" d="M40 108L70 98 150 98 180 108 152 120 68 120Z"/></g>
-            <g class="pearl"><circle cx="110" cy="94" r="21"/><circle cx="102" cy="86" r="7" fill="#fff" opacity=".85"/></g>
+            <image class="pearl" x="86" y="70" width="48" height="48"/>
             <g class="lid"><path fill="#7b55c9" d="M18 108L30 76 62 50 108 40 156 50 192 76 202 108 160 100 60 100Z"/><path fill="#9470de" d="M62 50L108 40 156 50 140 72 80 74Z"/><path fill="#6a47b8" d="M18 108L30 76 80 74 60 100ZM202 108L192 76 140 72 160 100Z"/></g>
           </svg>
         </button>
@@ -244,13 +244,14 @@ export async function startPlay(MAP,fishList,RODS){
   addEventListener("resize",()=>{if(!$("#fishing").hidden)measure()});
 
   /* ---------- pearls ---------- */
+  for(const p of CFG.pearls)new Image().src=p.image;
   const clam=$("#clam"),oyster=$("#oyster"),openBtn=$("#open"),rays=clam.querySelector(".rays");
   let pearl=null,taps=0,opened=false,pryLock=0;
   function tally(){
     const n=Object.values(save.pearls).reduce((a,b)=>a+b,0);
     $("#ototals").innerHTML=`Opened <b>${num(n)}</b> · earned <b>${num(save.pearlCoins)}</b> Coins`;
-    $("#tally").innerHTML=CFG.pearls.map(p=>{const c=save.pearls[p.name]||0;
-      return `<div class="${c?"got":""}" style="--p:${p.color}"><i></i><span>${p.quality}</span><small>${p.chance*100}% · ${num(p.coins)}</small><b>×${num(c)}</b></div>`}).join("");
+    $("#tally").innerHTML=CFG.pearls.map(p=>{const c=save.pearls[p.id]||0;
+      return `<div class="${c?"got":""}" style="--p:${p.color}"><img src="${p.image}" alt=""><span>${p.quality}</span><small>${p.chance*100}% · ${num(p.coins)}</small><b>×${num(c)}</b></div>`}).join("");
   }
   function rollPearl(){
     let roll=Math.random(),sum=0;
@@ -273,11 +274,11 @@ export async function startPlay(MAP,fishList,RODS){
       $("#got").textContent=taps===1?"Something is in there…":"It's glowing! One more!";
       openBtn.textContent="Pry harder";return;
     }
-    opened=true;clam.className="open";
+    opened=true;clam.querySelector(".pearl").setAttribute("href",pearl.image);clam.className="open";
     const rank=CFG.pearls.indexOf(pearl);
     rays.hidden=false;
-    save.pearls[pearl.name]=(save.pearls[pearl.name]||0)+1;save.pearlCoins+=pearl.coins;store();tally();
-    $("#got").innerHTML=`<b style="color:${pearl.color}">${pearl.quality} ${pearl.name}${rank===3?"!!!":rank===2?"!":""}</b><br>${num(pearl.coins)} Coins`;
+    save.pearls[pearl.id]=(save.pearls[pearl.id]||0)+1;save.pearlCoins+=pearl.coins;store();tally();
+    $("#got").innerHTML=`<b style="color:${pearl.color}">${pearl.quality} Pearl${rank===3?"!!!":rank===2?"!":""}</b><br>${num(pearl.coins)} Coins`;
     burst(clam,clam.clientWidth/2,95,pearl.color,16+rank*22);
     if(rank>=2){const f=document.createElement("i");f.className="flash";clam.append(f);setTimeout(()=>f.remove(),700);buzz([60,50,60,50,120])}
     openBtn.textContent="Open another";pryLock=performance.now()+600;

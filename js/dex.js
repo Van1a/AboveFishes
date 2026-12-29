@@ -1,7 +1,7 @@
 /* Fish Index: every fish by rarity, with a detail page for each. */
 import * as R from "./rules.js?v=20";
 
-export function startDex({MAP,fishList,RODS,PLAY,SPECIAL,showZone}){
+export function startDex({MAP,fishList,RODS,PLAY,SPECIAL,showZone,snap}){
   const $=s=>document.querySelector(s), ZONES=MAP.zones;
   const RARITY=MAP.rarities, COLOR=MAP.tierColors;
   const all=[...fishList,...SPECIAL.map(f=>({...f,special:true}))];
@@ -45,18 +45,20 @@ export function startDex({MAP,fishList,RODS,PLAY,SPECIAL,showZone}){
     }).join("")||'<p class="note">No fish found.</p>';
   }
 
+  const basePct=(k,n)=>(ZONES[k].weights[n]/Object.values(ZONES[k].weights).reduce((a,b)=>a+b)*100).toFixed(2)+"%";
+  function rodChance(f,k,r){
+    if(!reaches(r,k))return "Can't reach";
+    if(f.tier>r.maxTier)return "Rod too weak";
+    return ((R.chances(fishList,ZONES[k].weights,r,PLAY.minRange[k]).find(e=>e.name===f.name)?.p||0)*100).toFixed(2)+"%";
+  }
   function chanceTable(f){
     return zonesOf(f.name).map(k=>{
       const z=ZONES[k];
       const rows=RODS.map(r=>{
-        let v;
-        if(!reaches(r,k))v="Can't reach";
-        else if(f.tier>r.maxTier)v="Rod too weak";
-        else v=((R.chances(fishList,z.weights,r,PLAY.minRange[k]).find(e=>e.name===f.name)?.p||0)*100).toFixed(2)+"%";
+        const v=rodChance(f,k,r);
         return `<tr class="${v.endsWith("%")?"":"no"}"><td><img src="${r.image}" alt="">${r.name}</td><td>${v}</td></tr>`;
       }).join("");
-      const base=z.weights[f.name]/Object.values(z.weights).reduce((a,b)=>a+b)*100;
-      return `<div class="where" style="--c:${z.color}"><div><b><i class="ic ic-zone-${k}" aria-hidden="true"></i>${z.name}</b><span>Base ${base.toFixed(2)}%</span></div>
+      return `<div class="where" style="--c:${z.color}"><div><b><i class="ic ic-zone-${k}" aria-hidden="true"></i>${z.name}</b><span>Base ${basePct(k,f.name)}</span></div>
         <table>${rows}</table><button data-zone-go="${k}">Show on map</button></div>`;
     }).join("");
   }
@@ -74,15 +76,30 @@ export function startDex({MAP,fishList,RODS,PLAY,SPECIAL,showZone}){
     }else{
       const ready=RODS.filter(r=>r.maxTier>=f.tier&&zonesOf(name).some(k=>reaches(r,k)));
       body=`<div class="facts">${stat("Sells for",coin+" "+num(f.coins))}${stat("XP",num(f.xp))}${stat("Reel time",f.reelSeconds+"s")}${stat("Predator",f.predator?"Yes":"No")}${stat("Found at",zonesOf(name).map(k=>ZONES[k].name).join(", "))}${stat("Minimum rod",ready[0].name)}</div>
-        ${name==="Oyster"?`<h4>Pearls inside</h4><table class="pearls">${PLAY.pearls.map(p=>`<tr><td><i style="--p:${p.color}"></i>${p.quality} ${p.name}</td><td>${p.chance*100}%</td><td>${num(p.coins)}</td></tr>`).join("")}</table>`:""}
+        ${name==="Oyster"?`<h4>Pearls inside</h4><table class="pearls">${PLAY.pearls.map(p=>`<tr><td><img src="${p.image}" alt="">${p.quality} Pearl</td><td>${p.chance*100}%</td><td>${num(p.coins)}</td></tr>`).join("")}</table>`:""}
         <h4>Where to catch it</h4>${chanceTable(f)}
         <p class="note">Base chance ignores rods. Rod rows include each rod's luck and rarity limit.</p>`;
     }
     page.innerHTML=`<div class="portrait" style="--t:${COLOR[f.tier-1]}"><img src="${f.image}" alt="${name}"></div>
       <p class="tags">${no(name)} ${badge(f.tier)}${got?`<span class="mine">Caught ${got}× in simulation</span>`:""}</p>
       ${body}
+      <button class="snapfish" data-snap><i class="ic ic-camera" aria-hidden="true"></i>Save as image</button>
       <div class="step">${[-1,1].map(d=>{const o=all[(i+d+all.length)%all.length];return `<button data-fish="${o.name}">${d<0?"‹ ":""}${o.name}${d>0?" ›":""}</button>`}).join("")}</div>`;
     sheet.scrollTop=0;
+  }
+  /* the same facts as the page, for the saved picture */
+  function picture(name){
+    const f=all.find(x=>x.name===name), d={name,no:no(name),rarity:RARITY[f.tier-1],color:COLOR[f.tier-1],image:f.image,zones:[]};
+    if(f.special){
+      d.facts=[["Sells for","Unknown"],["XP","Unknown"],["Reel time","Unknown"],["Catch chance","Unknown"],["Predator","Unknown"],["Found at",f.where]];
+      d.needs=f.needs;return d;
+    }
+    const ready=RODS.filter(r=>r.maxTier>=f.tier&&zonesOf(name).some(k=>reaches(r,k)));
+    d.facts=[["Sells for",num(f.coins)+" Tidal Coins"],["XP",num(f.xp)],["Reel time",f.reelSeconds+"s"],["Predator",f.predator?"Yes":"No"],
+      ["Found at",zonesOf(name).map(k=>ZONES[k].name).join(", ")],["Minimum rod",ready[0].name]];
+    if(name==="Oyster")d.pearls=PLAY.pearls.map(p=>({name:p.quality+" Pearl",chance:p.chance*100+"%",coins:num(p.coins),image:p.image}));
+    d.zones=zonesOf(name).map(k=>({name:ZONES[k].name,color:ZONES[k].color,base:basePct(k,name),rods:RODS.map(r=>[r.name,rodChance(f,k,r)])}));
+    return d;
   }
   function showList(){
     current=null;title.textContent="Fish Index";page.hidden=true;list.hidden=false;back.hidden=true;grid();sheet.scrollTop=listScroll;
@@ -99,6 +116,7 @@ export function startDex({MAP,fishList,RODS,PLAY,SPECIAL,showZone}){
   $("#dexfind").oninput=grid;
   box.addEventListener("click",e=>{
     if(e.target===box)return close();
+    if(e.target.closest("[data-snap]"))return snap.card(picture(current));
     const r=e.target.closest("[data-r]"), f=e.target.closest("[data-fish]"), go=e.target.closest("[data-zone-go]");
     if(r){pick=+r.dataset.r;grid()}
     else if(f)detail(f.dataset.fish);

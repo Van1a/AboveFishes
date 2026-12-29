@@ -27,29 +27,33 @@
   },
   "pearls": [
     {
-      "name": "Pearl",
+      "id": "Pearl",
       "quality": "Baroque",
+      "image": "images/Pearls/baroque.webp",
       "chance": 0.6,
       "coins": 3000,
       "color": "#d9d2c4"
     },
     {
-      "name": "PearlA",
+      "id": "PearlA",
       "quality": "Lustrous",
+      "image": "images/Pearls/lustrous.webp",
       "chance": 0.3,
       "coins": 5000,
       "color": "#bfe3ff"
     },
     {
-      "name": "PearlAA",
+      "id": "PearlAA",
       "quality": "Radiant",
+      "image": "images/Pearls/radiant.webp",
       "chance": 0.09,
       "coins": 10000,
       "color": "#d3b4ff"
     },
     {
-      "name": "PearlAAA",
+      "id": "PearlAAA",
       "quality": "Flawless",
+      "image": "images/Pearls/flawless.webp",
       "chance": 0.01,
       "coins": 25000,
       "color": "#ffd45c"

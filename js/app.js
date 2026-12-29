@@ -1,8 +1,9 @@
 /* All content lives in /api/*.json - edit those files, not this one. */
 import {startSwimming} from "./swim.js?v=9";
 import {shock} from "./shock.js?v=19";
-import {startDex} from "./dex.js?v=20";
-import {startPlay} from "./play.js?v=20";
+import {startSnap} from "./snap.js?v=23";
+import {startDex} from "./dex.js?v=23";
+import {startPlay} from "./play.js?v=23";
 
 const load=async n=>{const r=await fetch(`api/${n}.json`,{cache:"no-cache"});if(!r.ok)throw new Error(`api/${n}.json: ${r.status}`);return r.json()};
 let MAP,fishList,RODS,PLAY,SPECIAL;
@@ -241,7 +242,9 @@ $("#tiers").append(...MAP.tierColors.map((color,i)=>{
 applyTiers();
 startSwimming(MAP,items,it=>{it.el.style.transform=`translate(${x+it.x*s}px,${y+it.y*s}px)`});
 startPlay(MAP,fishList,RODS);
-const openDex=startDex({MAP,fishList,RODS,PLAY,SPECIAL,showZone});
+const snap=startSnap({MAP,items});
+$("#snapbtn").onclick=()=>snap.map();
+const openDex=startDex({MAP,fishList,RODS,PLAY,SPECIAL,showZone,snap});
 let lastW=innerWidth;
 addEventListener("resize",()=>{if(innerWidth!==lastW){lastW=innerWidth;fit()}else draw()});
 fit();
