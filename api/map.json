@@ -2,6 +2,7 @@
   "image": "images/map.webp",
   "width": 1475,
   "height": 1066,
+  "rarities": ["Common", "Uncommon", "Rare", "Epic", "Legendary"],
   "tierColors": [ "#b8c6d6", "#6ee7a0", "#5cc8ff", "#c79bff", "#ffd45c" ],
   "zones": {
     "lake": {

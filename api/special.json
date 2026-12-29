@@ -1,0 +1,9 @@
+[
+  {
+    "name": "Tiger Shark",
+    "image": "images/Fishes/tiger-shark.webp",
+    "tier": 5,
+    "where": "Shark Sighting",
+    "needs": ["Be on a boat", "Tidecaller Rod (the top rod)"]
+  }
+]

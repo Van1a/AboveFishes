@@ -161,7 +161,7 @@ export async function startPlay(MAP,fishList,RODS){
     setState("result");lockUntil=performance.now()+700;
     result.style.setProperty("--t",c);
     result.innerHTML=`<div class="rays"></div>${isNew?'<em class="new">NEW!</em>':""}<img src="${f.image}" alt="${f.name}">
-      <b>${f.name}</b><span class="stars" aria-label="Tier ${f.tier}">${"★".repeat(f.tier)}${"☆".repeat(5-f.tier)}</span>
+      <b>${f.name}</b><span class="stars" >${"★".repeat(f.tier)}${"☆".repeat(5-f.tier)} ${MAP.rarities[f.tier-1]}</span>
       <span>${coin} ${num(f.coins)} · ${f.xp} XP</span>`;
     msg(save.streak>1?`${save.streak} catches in a row!`:"Nice catch!");
     burst(scene,W/2,80,c,12+f.tier*10);totals();

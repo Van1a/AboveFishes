@@ -1,14 +1,15 @@
 /* All content lives in /api/*.json - edit those files, not this one. */
 import {startSwimming} from "./swim.js?v=9";
 import {shock} from "./shock.js?v=19";
-import {startPlay} from "./play.js?v=13";
+import {startDex} from "./dex.js?v=20";
+import {startPlay} from "./play.js?v=20";
 
 const load=async n=>{const r=await fetch(`api/${n}.json`,{cache:"no-cache"});if(!r.ok)throw new Error(`api/${n}.json: ${r.status}`);return r.json()};
-let MAP,fishList,RODS,PLAY;
-try{[MAP,fishList,RODS,PLAY]=await Promise.all(["map","fish","rods","play"].map(load))}
+let MAP,fishList,RODS,PLAY,SPECIAL;
+try{[MAP,fishList,RODS,PLAY,SPECIAL]=await Promise.all(["map","fish","rods","play","special"].map(load))}
 catch(e){document.body.insertAdjacentHTML("beforeend",'<p class="error">Could not load the map data. Please refresh.</p>');throw e}
 
-const ZONES=MAP.zones, AREAS=MAP.areas, REC=MAP.recommendations, TIER=["",...MAP.tierColors];
+const ZONES=MAP.zones, AREAS=MAP.areas, REC=MAP.recommendations, TIER=["",...MAP.tierColors], RARITY=["",...MAP.rarities];
 const FISH=Object.fromEntries(fishList.map(f=>[f.name,f]));
 const chance=(k,n)=>(100*ZONES[k].weights[n]/Object.values(ZONES[k].weights).reduce((a,b)=>a+b)).toFixed(2)+"%";
 const src=n=>FISH[n].image;
@@ -126,9 +127,9 @@ function close(){selected=zone=null;mark();panel(false)}
 function showZone(k,move=true,area){
   zone=k;selected=null;mark(null,k);panel(true);back.hidden=true;h2.textContent=ZONES[k].name;
   body.innerHTML=Object.keys(ZONES[k].weights).filter(shown).sort((a,b)=>ZONES[k].weights[b]-ZONES[k].weights[a]).map(n=>{const {coins:coin,tier,xp}=FISH[n];
-    return `<button class="row" data-pick="${n}"><img src="${thumb(n)}" alt=""><span><b>${n}</b><small>Tier ${tier} · <img class="coin" src="images/icon/coin.png" alt="Tidal Coins"> ${coin.toLocaleString("en-US")} · ${xp} XP</small><small class="rod">${rodText(tier,k)}</small></span><em>${chance(k,n)}</em></button>`}).join("")
-    +(Object.keys(ZONES[k].weights).some(shown)?"":'<p class="note">No fish here match the tier filter.</p>')
-    +'<p class="note">Base chances: all tiers eligible, rod luck 1, no modifiers.</p>';
+    return `<button class="row" data-pick="${n}"><img src="${thumb(n)}" alt=""><span><b>${n}</b><small>${RARITY[tier]} · <img class="coin" src="images/icon/coin.png" alt="Tidal Coins"> ${coin.toLocaleString("en-US")} · ${xp} XP</small><small class="rod">${rodText(tier,k)}</small></span><em>${chance(k,n)}</em></button>`}).join("")
+    +(Object.keys(ZONES[k].weights).some(shown)?"":'<p class="note">No fish here match the rarity filter.</p>')
+    +'<p class="note">Base chances: all rarities eligible, rod luck 1, no modifiers.</p>';
   body.scrollTop=0;if(move)focusZone(k,area);
 }
 function showRec(el){
@@ -142,21 +143,22 @@ function select(name){
   selected=name;mark(name,zone);panel(true);back.hidden=!zone;h2.textContent=name;
   const {coins:coin,tier,xp,reelSeconds:reel,predator:pred}=FISH[name];
   body.innerHTML=`<img class="hero" src="${src(name)}" alt="${name}">
-  <p class="meta"><span class="tier" style="--t:${TIER[tier]}">Tier ${tier}</span>${pred?"Predator":"Non-Predator"}</p>
+  <button class="dexlink" data-dex="${name}">Open in Fish Index</button>
+  <p class="meta"><span class="tier" style="--t:${TIER[tier]}">${RARITY[tier]}</span>${pred?"Predator":"Non-Predator"}</p>
   <div class="stats"><div><img class="coin" src="images/icon/coin.png" alt=""><b>${coin.toLocaleString("en-US")}</b>Tidal Coins</div><div><i class="ic ic-star" aria-hidden="true"></i><b>${xp}</b>XP</div><div><i class="ic ic-timer" aria-hidden="true"></i><b>${reel}s</b>Reel time</div></div>`
   +Object.keys(ZONES).filter(k=>ZONES[k].weights[name]).map(k=>`<button class="chance" data-go="${k}" style="--c:${ZONES[k].color}"><span>${ZONES[k].name}<b>${chance(k,name)}</b></span><i><i style="display:block;width:${parseFloat(chance(k,name))}%"></i></i></button>`).join("")
   +`<h3><i class="ic ic-rod" aria-hidden="true"></i>Rods that can catch it</h3>`+rodsFor(tier,Object.keys(ZONES).filter(k=>ZONES[k].weights[name])).map(r=>`<div class="rodcard">
 <img src="${r.image}" alt="${r.name}">
 <div class="rodhead"><b>${r.name}</b><span class="price">${r.price}</span></div>
 <dl><div><dt>Lure</dt><dd>${r.lure.toFixed(1)}x</dd></div><div><dt>Luck</dt><dd>${r.luck.toFixed(1)}x</dd></div><div><dt>Power</dt><dd>${r.power.toFixed(1)}x</dd></div><div><dt>Range</dt><dd>${r.range}<small> st</small></dd></div></dl>
-<p><span>Fish tiers 1–${r.maxTier}</span><span>${r.requires?"Requires "+r.requires:"No requirement"}</span></p>
+<p><span>Up to ${RARITY[r.maxTier]} fish</span><span>${r.requires?"Requires "+r.requires:"No requirement"}</span></p>
 </div>`).join("")
   +(Object.keys(ZONES).some(k=>ZONES[k].weights[name]&&!reaches(RODS[0],k))?`<p class="note">${RODS[0].name} can't fish in ${Object.keys(ZONES).filter(k=>!reaches(RODS[0],k)).map(k=>ZONES[k].name).join(" or ")}.</p>`:"")
-  +'<p class="note">Base chances: all tiers eligible, rod luck 1, no modifiers.</p>';
+  +'<p class="note">Base chances: all rarities eligible, rod luck 1, no modifiers.</p>';
   body.scrollTop=0;
 }
-body.addEventListener("click",e=>{const p=e.target.closest("[data-pick]"),g=e.target.closest("[data-go]");
-  if(p)select(p.dataset.pick);else if(g)showZone(g.dataset.go)});
+body.addEventListener("click",e=>{const p=e.target.closest("[data-pick]"),g=e.target.closest("[data-go]"),d=e.target.closest("[data-dex]");
+  if(d)openDex(d.dataset.dex);else if(p)select(p.dataset.pick);else if(g)showZone(g.dataset.go)});
 back.onclick=()=>showZone(zone,false);
 function tap(el){
   const t=el&&el.closest("[data-zone]");
@@ -223,8 +225,8 @@ function applyTiers(){
   document.querySelectorAll(".pin").forEach(p=>p.classList.toggle("off",!shown(p.dataset.fish)));
 }
 $("#tiers").append(...MAP.tierColors.map((color,i)=>{
-  const tier=i+1,b=document.createElement("button");b.textContent=tier;b.style.setProperty("--t",color);
-  b.setAttribute("aria-label","Tier "+tier);b.setAttribute("aria-pressed",!offTiers.has(tier));
+  const tier=i+1,b=document.createElement("button");b.textContent=RARITY[tier];b.style.setProperty("--t",color);
+  b.setAttribute("aria-pressed",!offTiers.has(tier));
   b.onclick=()=>{
     offTiers.has(tier)?offTiers.delete(tier):offTiers.add(tier);
     b.setAttribute("aria-pressed",!offTiers.has(tier));applyTiers();
@@ -239,6 +241,7 @@ $("#tiers").append(...MAP.tierColors.map((color,i)=>{
 applyTiers();
 startSwimming(MAP,items,it=>{it.el.style.transform=`translate(${x+it.x*s}px,${y+it.y*s}px)`});
 startPlay(MAP,fishList,RODS);
+const openDex=startDex({MAP,fishList,RODS,PLAY,SPECIAL,showZone});
 let lastW=innerWidth;
 addEventListener("resize",()=>{if(innerWidth!==lastW){lastW=innerWidth;fit()}else draw()});
 fit();
