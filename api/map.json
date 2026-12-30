@@ -152,12 +152,13 @@
     }
   ],
   "recommendations": {
-    "title": "Recommended Fishing Areas for Oyster and Other Fish at Pier Dock",
-    "zone": "pier",
+    "title": "Recommended spots",
     "featured": "Oyster",
     "spots": [
-      { "x": 1141, "y": 583 },
-      { "x": 842, "y": 955 }
+      {"label": "Best spot", "title": "Best Pier Dock spot", "zone": "pier", "x": 1174, "y": 625, "to": [1070, 625], "image": "images/Spots/pier-best.webp", "text": "The most recommended spot at Pier Dock, because it's far from the slimes.", "needs": []},
+      {"label": "2nd best", "title": "Second-best Pier Dock spot", "zone": "pier", "x": 846, "y": 954, "to": [846, 825], "image": "images/Spots/pier-second.webp", "text": "The second-best spot for farming at Pier Dock, but be careful of the slimes!", "needs": []},
+      {"label": "Horse trick", "title": "Deep horse trick (advanced)", "zone": "deep", "x": 626, "y": 470, "image": "images/Spots/horse-trick.webp", "text": "A tricky one that needs a horse and a taller character. Center your character on the pointed stone, then turn Shift Lock on and off to do the trick. Once everything is set, turn Shift Lock off so it doesn't move you out of position.", "needs": ["Horse", "Tall character", "Shift Lock"]},
+      {"label": "From boat", "title": "Boat spot into Deep", "zone": "deep", "x": 904, "y": 711, "to": [690, 527], "image": "images/Spots/boat.webp", "text": "You need the Tidecaller Rod for this spot, because lower rods can't cast this far.", "needs": ["Boat", "Tidecaller Rod"]}
     ]
   }
 }

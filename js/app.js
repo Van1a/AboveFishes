@@ -1,7 +1,7 @@
 /* All content lives in /api/*.json - edit those files, not this one. */
 import {startSwimming} from "./swim.js?v=9";
 import {shock} from "./shock.js?v=19";
-import {startSnap} from "./snap.js?v=24";
+import {startSnap} from "./snap.js?v=26";
 import {startDex} from "./dex.js?v=23";
 import {startPlay} from "./play.js?v=23";
 
@@ -62,10 +62,36 @@ for(const [k,z] of Object.entries(ZONES)) for(const {fish:name,x:px,y:py} of z.s
   pins.append(b);items.push({el:b,x:px,y:py,size:ZONES[k].pinSize});
 }
 
-for(const {x:px,y:py} of REC.spots){
-  const b=document.createElement("button");b.className="rec";b.dataset.rec="";b.dataset.zone=REC.zone;b.setAttribute("aria-label",REC.title);
-  b.innerHTML=`<i class="ring"></i><span class="badge"><img src="${thumb(REC.featured)}" alt="" draggable="false"><i class="ic ic-star" aria-hidden="true"></i></span><small>Best spot</small>`;pins.append(b);items.push({el:b,x:px,y:py,rec:true});
+/* recommended spots: a marker each, plus a line to where you cast (or the whole area lit up) */
+function arrow([x1,y1],[x2,y2]){
+  const g=document.createElementNS(NS,"g"),a=Math.atan2(y2-y1,x2-x1);
+  const at=(back,side)=>(x2-back*Math.cos(a)-side*Math.sin(a))+","+(y2-back*Math.sin(a)+side*Math.cos(a));
+  const d=`M${x1},${y1}L${at(14,0)}`;
+  g.setAttribute("class","route");
+  g.innerHTML=`<path class="under" d="${d}"/><path class="dash" d="${d}"/><polygon points="${at(0,0)} ${at(22,11)} ${at(22,-11)}"/>`;
+  svg.append(g);return g;
 }
+const spots=new Map();let hoverRec=null;
+for(const spot of REC.spots){
+  const b=document.createElement("button");b.className="rec";b.dataset.rec="";b.dataset.zone=spot.zone;b.setAttribute("aria-label",spot.title);
+  b.innerHTML=`<i class="ring"></i><span class="badge"><img src="images/Spots/avatar.webp" alt="" draggable="false">${spot===REC.spots[0]?'<i class="ic ic-star" aria-hidden="true"></i>':""}</span><small>${spot.label}</small>`;pins.append(b);
+  items.push({el:b,x:spot.x,y:spot.y,rec:true,to:spot.to});
+  spots.set(b,{...spot,route:spot.to&&arrow([spot.x,spot.y],spot.to)});
+  b.addEventListener("focus",()=>{if(b.matches(":focus-visible")){hoverRec=b;routes()}});
+  b.addEventListener("blur",()=>{if(hoverRec===b){hoverRec=null;routes()}});
+}
+function routes(){
+  const lit=new Set();
+  for(const [b,spot] of spots){
+    const on=b===hoverRec||b.classList.contains("on");
+    spot.route?.classList.toggle("show",on);
+    if(on&&!spot.to)lit.add(spot.zone);
+  }
+  svg.querySelectorAll(".area").forEach(a=>a.classList.toggle("spot",lit.has(a.dataset.zone)));
+}
+const photo=document.createElement("dialog");photo.id="photo";
+photo.innerHTML='<img alt=""><button aria-label="Close"><i class="ic ic-close" aria-hidden="true"></i></button>';
+photo.onclick=()=>photo.close();document.body.append(photo);
 
 function draw(){
   const W=innerWidth,H=innerHeight;
@@ -114,13 +140,14 @@ function spotlight(){
   document.querySelectorAll(".zone").forEach(z=>{z.classList.toggle("hot",z.dataset.zone===k);z.classList.toggle("cool",!!k&&z.dataset.zone!==k)});
 }
 view.addEventListener("pointerover",e=>{if(e.pointerType!=="mouse"||P.size)return;
-  const k=e.target.closest("[data-zone]")?.dataset.zone||null;if(k!==hoverZone){hoverZone=k;spotlight()}});
+  const k=e.target.closest("[data-zone]")?.dataset.zone||null;if(k!==hoverZone){hoverZone=k;spotlight()}
+  const r=e.target.closest(".rec");if(r!==hoverRec){hoverRec=r;routes()}});
 view.addEventListener("pointerover",e=>{const pin=e.pointerType==="mouse"&&!P.size&&e.target.closest(".pin");
   if(pin&&!pin.contains(e.relatedTarget))shock(pin)});
-view.addEventListener("pointerleave",()=>{hoverZone=null;spotlight()});
+view.addEventListener("pointerleave",()=>{hoverZone=hoverRec=null;spotlight();routes()});
 function mark(name,k){
   chosen=name||null;openZone=name?null:k||null;spotlight();
-  document.querySelectorAll(".rec").forEach(r=>r.classList.remove("on"));
+  document.querySelectorAll(".rec").forEach(r=>r.classList.remove("on"));routes();
   document.querySelectorAll(".pin").forEach(p=>{p.classList.toggle("on",p.dataset.fish===name);p.classList.toggle("dim",!!name&&p.dataset.fish!==name)});
   document.querySelectorAll(".area").forEach(a=>a.classList.toggle("on",a.dataset.zone===k));
 }
@@ -134,11 +161,18 @@ function showZone(k,move=true,area){
   body.scrollTop=0;if(move)focusZone(k,area);
 }
 function showRec(el){
-  showZone(REC.zone,false);h2.textContent=REC.title;el.classList.add("on");
+  const spot=spots.get(el);
+  showZone(spot.zone,false);h2.textContent=spot.title;el.classList.add("on");routes();
   const row=body.querySelector(`[data-pick="${REC.featured}"]`);if(row){row.classList.add("star");body.prepend(row)}
-  body.querySelector(".note").insertAdjacentHTML("beforebegin",'<button class="go" data-go="shallow">See Shallow zone fish</button>');
-  const it=items.find(i=>i.el===el),ns=clamp(Math.max(s,1.2)),wide=isWide();
-  fly(ns,(innerWidth-(wide?340:0))/2-it.x*ns,innerHeight*(wide?.5:.26)-it.y*ns);
+  body.insertAdjacentHTML("afterbegin",`<p class="about">${spot.text}</p>`
+    +(spot.needs.length?`<p class="needs"><b>You need</b>${spot.needs.map(n=>`<span>${n}</span>`).join("")}</p>`:"")
+    +`<button class="shotbtn" data-photo="${spot.image}" aria-label="Enlarge the position picture"><img src="${spot.image}" alt="Where to stand: ${spot.title}"></button>`
+    +`<h3>Fish in ${ZONES[spot.zone].name}</h3>`);
+  if(spot.zone==="pier")body.querySelector(".note").insertAdjacentHTML("beforebegin",'<button class="go" data-go="shallow">See Shallow zone fish</button>');
+  // fit the marker and what it points at into the space the panel leaves
+  const pts=[[spot.x,spot.y],...(spot.to?[spot.to]:AREAS.filter(a=>a.zone===spot.zone).flatMap(a=>a.points.split(" ").map(c=>c.split(",").map(Number))))];
+  const X=pts.map(p=>p[0]),Y=pts.map(p=>p[1]),w=Math.max(360,Math.max(...X)-Math.min(...X)+120),h=Math.max(300,Math.max(...Y)-Math.min(...Y)+120);
+  frame([(Math.min(...X)+Math.max(...X)-w)/2,(Math.min(...Y)+Math.max(...Y)-h)/2,w,h]);
 }
 function select(name){
   selected=name;mark(name,zone);panel(true);back.hidden=!zone;h2.textContent=name;
@@ -158,8 +192,8 @@ function select(name){
   +'<p class="note">Base chances: all rarities eligible, rod luck 1, no modifiers.</p>';
   body.scrollTop=0;
 }
-body.addEventListener("click",e=>{const p=e.target.closest("[data-pick]"),g=e.target.closest("[data-go]"),d=e.target.closest("[data-dex]");
-  if(d)openDex(d.dataset.dex);else if(p)select(p.dataset.pick);else if(g)showZone(g.dataset.go)});
+body.addEventListener("click",e=>{const p=e.target.closest("[data-pick]"),g=e.target.closest("[data-go]"),d=e.target.closest("[data-dex]"),f=e.target.closest("[data-photo]");
+  if(f){photo.firstChild.src=f.dataset.photo;photo.showModal()}else if(d)openDex(d.dataset.dex);else if(p)select(p.dataset.pick);else if(g)showZone(g.dataset.go)});
 back.onclick=()=>showZone(zone,false);
 function tap(el){
   const t=el&&el.closest("[data-zone]");
@@ -210,7 +244,7 @@ view.addEventListener("scroll",()=>{view.scrollTop=view.scrollLeft=0});
 const step=f=>{const ns=clamp(s*f),W=innerWidth/2,H=innerHeight/2;fly(ns,W-(W-x)*ns/s,H-(H-y)*ns/s)};
 $("#in").onclick=()=>step(1.6);$("#out").onclick=()=>step(1/1.6);
 $("#home").onclick=()=>{close();frame(HOME)};$("#close").onclick=close;
-addEventListener("keydown",e=>{if(e.key==="Escape")close();if(e.key==="+"||e.key==="=")step(1.4);if(e.key==="-")step(1/1.4)});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!photo.open)close();if(e.key==="+"||e.key==="=")step(1.4);if(e.key==="-")step(1/1.4)});
 const menu=$("#filter"),fbtn=$("#fbtn");
 function toggleMenu(open){menu.classList.toggle("open",open);fbtn.setAttribute("aria-expanded",open)}
 fbtn.onclick=()=>toggleMenu(!menu.classList.contains("open"));

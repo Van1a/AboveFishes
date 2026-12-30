@@ -359,3 +359,29 @@ body.noarea .zone.cool{opacity:0}
 .snapfish{width:100%;margin-top:14px;display:flex;justify-content:center;align-items:center;gap:8px}
 @media(max-height:420px){#tools button{height:32px}}
 #snap{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);justify-items:center}
+
+/* recommended spot lines, description and position picture */
+.route{opacity:0;transition:opacity .2s;pointer-events:none}
+.route.show{opacity:1}
+.route path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.route .under{stroke:#06223f;stroke-width:6px}
+.route .dash{stroke:#ffd45c;stroke-width:3px;stroke-dasharray:8 6;animation:march .7s linear infinite}
+.route polygon{fill:#ffd45c;stroke:#06223f;stroke-width:1.5px;vector-effect:non-scaling-stroke}
+@keyframes march{to{stroke-dashoffset:-14}}
+.area.deep.spot{fill-opacity:.55;stroke:#ffd45c;stroke-width:3px;vector-effect:non-scaling-stroke}
+body.norec .route{display:none}
+#body>.about{font-size:13px;line-height:1.45;margin:0 0 8px;color:#dbe8f8}
+.needs{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 0 8px;font-size:11px}
+.needs b{color:#ffd45c;margin-right:2px}
+.needs span{padding:3px 8px;border-radius:99px;border:1px solid #ffd45c66;font-weight:700}
+.shotbtn{display:block;width:100%;padding:0;border-radius:12px;overflow:hidden;flex:none}
+.shotbtn img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+#photo{border:0;padding:0;background:none;max-width:min(94vw,900px);max-height:90vh;overflow:visible}
+#photo::backdrop{background:#040b16e6}
+#photo img{display:block;max-width:100%;max-height:90vh;border-radius:14px}
+#photo button{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;background:#0b1a2ee6;color:#fff;display:grid;place-items:center}
+#photo{margin:auto}
+.rec{z-index:5}
+.rec:hover,.rec.on{z-index:6}
+.rec .badge{background:radial-gradient(circle at 50% 35%,#fff,#bfe9ff);border-color:#ffbe2e}
+.rec .badge img{width:100%;height:100%;border-radius:50%;object-fit:cover}

@@ -98,10 +98,16 @@ export function startSnap({MAP,items,TIER}){
       c.beginPath();c.arc(it.x,it.y,19,0,7);c.fillStyle="#fff";c.fill();c.lineWidth=2.5;c.strokeStyle=tier;c.stroke();
       fit(c,img,it.x-16,it.y-16,32,32);
     }
-    if(!off("norec"))for(const it of items.filter(it=>it.rec)){
+    const recs=off("norec")?[]:items.filter(it=>it.rec);
+    for(const {x,y,to} of recs.filter(it=>it.to)){
+      const a=Math.atan2(to[1]-y,to[0]-x), at=(b,s)=>[to[0]-b*Math.cos(a)-s*Math.sin(a),to[1]-b*Math.sin(a)+s*Math.cos(a)];
+      for(const [color,w] of [["#06223f",7],["#ffd45c",4]]){c.beginPath();c.moveTo(x,y);c.lineTo(...at(14,0));c.strokeStyle=color;c.lineWidth=w;c.stroke()}
+      c.beginPath();c.moveTo(...at(0,0));c.lineTo(...at(22,11));c.lineTo(...at(22,-11));c.closePath();c.fillStyle="#ffd45c";c.fill();
+    }
+    for(const it of recs){
       const img=await load(it.el.querySelector("img").getAttribute("src"));
-      c.beginPath();c.arc(it.x,it.y,24,0,7);c.fillStyle="#ffbe2e";c.fill();c.lineWidth=3;c.strokeStyle="#fff";c.stroke();
-      fit(c,img,it.x-19,it.y-19,38,38);outlined(c,"Best spot",it.x,it.y+38,15);
+      c.beginPath();c.arc(it.x,it.y,24,0,7);c.fillStyle="#d8f3ff";c.fill();c.save();c.clip();fit(c,img,it.x-24,it.y-24,48,48);c.restore();c.lineWidth=3;c.strokeStyle="#ffbe2e";c.stroke();
+      outlined(c,it.el.textContent.trim(),it.x,it.y+38,15);
     }
     if(!off("noarea"))for(const it of items.filter(it=>it.el.matches(".zone"))){
       const k=it.el.dataset.zone;
