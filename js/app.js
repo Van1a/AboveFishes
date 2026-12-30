@@ -44,9 +44,12 @@ function cutOut(key,holes){
   path.setAttribute("fill-rule","evenodd");old.replaceWith(path);
 }
 const isPier=a=>a.zone==="pier", shallow=AREAS.filter(a=>a.zone==="shallow");
-const pierBox=AREAS.find(isPier).points.split(" ").map(c=>c.split(",").map(Number));
-const onDock=a=>a.points.split(" ").every(c=>{const [x,y]=c.split(",").map(Number);
-  return x>=pierBox[0][0]&&x<=pierBox[2][0]&&y>=pierBox[0][1]&&y<=pierBox[2][1]});
+const corners=a=>a.points.split(" ").map(c=>c.split(",").map(Number));
+const pierBox=corners(AREAS.find(isPier));
+// a shallow patch is "on the dock" when the middle of its corners falls inside the pier shape
+const onDock=a=>{const q=corners(a),[x,y]=[0,1].map(d=>q.reduce((t,c)=>t+c[d],0)/q.length);
+  return pierBox.reduce((inside,[a1,b1],i)=>{const [a2,b2]=pierBox[(i+1)%pierBox.length];
+    return (b1>y)!==(b2>y)&&x<(a2-a1)*(y-b1)/(b2-b1)+a1?!inside:inside},false)};
 cutOut("lake",AREAS.filter(a=>!(a.zone==="shallow"&&onDock(a))).map(a=>a.points));
 cutOut("pier",shallow.filter(onDock).map(a=>a.points));
 // a hole reaching past the shore would be filled by evenodd, so keep the lake highlight inside its outline

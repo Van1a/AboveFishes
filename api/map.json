@@ -20,7 +20,7 @@
       },
       "spots": [
         { "fish": "Tilapia", "x": 790, "y": 250 },
-        { "fish": "Northern Pike", "x": 858, "y": 385 },
+        { "fish": "Northern Pike", "x": 815, "y": 455 },
         { "fish": "Walleye Fish", "x": 995, "y": 370 },
         { "fish": "Crayfish", "x": 945, "y": 540 },
         { "fish": "Carp", "x": 625, "y": 665 },
@@ -36,12 +36,12 @@
       "pinSize": 56,
       "weights": { "Marlin": 0.12, "King Salmon": 0.9, "Angel Fish": 4, "Tilapia": 6, "Lake Trout": 25, "Shrimp": 30 },
       "spots": [
-        { "fish": "Marlin", "x": 540, "y": 395 },
-        { "fish": "King Salmon", "x": 626, "y": 395 },
-        { "fish": "Angel Fish", "x": 712, "y": 395 },
-        { "fish": "Tilapia", "x": 540, "y": 500 },
-        { "fish": "Lake Trout", "x": 626, "y": 500 },
-        { "fish": "Shrimp", "x": 712, "y": 500 }
+        { "fish": "Marlin", "x": 531, "y": 468 },
+        { "fish": "King Salmon", "x": 596, "y": 457 },
+        { "fish": "Angel Fish", "x": 660, "y": 446 },
+        { "fish": "Tilapia", "x": 546, "y": 551 },
+        { "fish": "Lake Trout", "x": 611, "y": 539 },
+        { "fish": "Shrimp", "x": 677, "y": 528 }
       ]
     },
     "shallow": {
@@ -50,41 +50,41 @@
       "pinSize": 32,
       "weights": { "Carp": 12, "Mudskipper": 20, "Guppy Fish": 30, "Gold Fish": 35, "Shrimp": 45 },
       "spots": [
-        { "fish": "Carp", "x": 562, "y": 211 },
-        { "fish": "Mudskipper", "x": 622, "y": 211 },
-        { "fish": "Guppy Fish", "x": 682, "y": 211 },
-        { "fish": "Gold Fish", "x": 590, "y": 259 },
-        { "fish": "Shrimp", "x": 654, "y": 259 },
-        { "fish": "Carp", "x": 321, "y": 409 },
-        { "fish": "Mudskipper", "x": 344, "y": 372 },
-        { "fish": "Guppy Fish", "x": 385, "y": 355 },
-        { "fish": "Gold Fish", "x": 409, "y": 318 },
-        { "fish": "Shrimp", "x": 450, "y": 301 },
-        { "fish": "Carp", "x": 902, "y": 335 },
-        { "fish": "Mudskipper", "x": 921, "y": 296 },
-        { "fish": "Guppy Fish", "x": 961, "y": 276 },
-        { "fish": "Gold Fish", "x": 981, "y": 236 },
-        { "fish": "Shrimp", "x": 1020, "y": 217 },
-        { "fish": "Carp", "x": 274, "y": 485 },
-        { "fish": "Mudskipper", "x": 261, "y": 544 },
-        { "fish": "Guppy Fish", "x": 249, "y": 602 },
-        { "fish": "Gold Fish", "x": 216, "y": 501 },
-        { "fish": "Shrimp", "x": 203, "y": 564 },
-        { "fish": "Carp", "x": 312, "y": 705 },
-        { "fish": "Mudskipper", "x": 367, "y": 728 },
-        { "fish": "Guppy Fish", "x": 422, "y": 752 },
-        { "fish": "Gold Fish", "x": 319, "y": 760 },
-        { "fish": "Shrimp", "x": 378, "y": 785 },
-        { "fish": "Carp", "x": 591, "y": 795 },
-        { "fish": "Mudskipper", "x": 646, "y": 818 },
-        { "fish": "Guppy Fish", "x": 701, "y": 842 },
-        { "fish": "Gold Fish", "x": 598, "y": 850 },
-        { "fish": "Shrimp", "x": 657, "y": 875 },
-        { "fish": "Carp", "x": 945, "y": 745 },
-        { "fish": "Mudskipper", "x": 1015, "y": 725 },
-        { "fish": "Guppy Fish", "x": 1085, "y": 745 },
-        { "fish": "Gold Fish", "x": 975, "y": 858 },
-        { "fish": "Shrimp", "x": 1055, "y": 865 }
+        { "fish": "Carp", "x": 548, "y": 226 },
+        { "fish": "Mudskipper", "x": 617, "y": 216 },
+        { "fish": "Guppy Fish", "x": 685, "y": 206 },
+        { "fish": "Gold Fish", "x": 588, "y": 260 },
+        { "fish": "Shrimp", "x": 661, "y": 250 },
+        { "fish": "Carp", "x": 426, "y": 388 },
+        { "fish": "Mudskipper", "x": 378, "y": 411 },
+        { "fish": "Guppy Fish", "x": 406, "y": 367 },
+        { "fish": "Gold Fish", "x": 359, "y": 388 },
+        { "fish": "Shrimp", "x": 388, "y": 344 },
+        { "fish": "Carp", "x": 840, "y": 375 },
+        { "fish": "Mudskipper", "x": 865, "y": 333 },
+        { "fish": "Guppy Fish", "x": 915, "y": 314 },
+        { "fish": "Gold Fish", "x": 940, "y": 271 },
+        { "fish": "Shrimp", "x": 988, "y": 254 },
+        { "fish": "Carp", "x": 281, "y": 511 },
+        { "fish": "Mudskipper", "x": 262, "y": 554 },
+        { "fish": "Guppy Fish", "x": 244, "y": 596 },
+        { "fish": "Gold Fish", "x": 237, "y": 520 },
+        { "fish": "Shrimp", "x": 218, "y": 566 },
+        { "fish": "Carp", "x": 286, "y": 695 },
+        { "fish": "Mudskipper", "x": 330, "y": 712 },
+        { "fish": "Guppy Fish", "x": 376, "y": 730 },
+        { "fish": "Gold Fish", "x": 291, "y": 733 },
+        { "fish": "Shrimp", "x": 339, "y": 752 },
+        { "fish": "Carp", "x": 564, "y": 743 },
+        { "fish": "Mudskipper", "x": 624, "y": 759 },
+        { "fish": "Guppy Fish", "x": 683, "y": 775 },
+        { "fish": "Gold Fish", "x": 577, "y": 800 },
+        { "fish": "Shrimp", "x": 640, "y": 817 },
+        { "fish": "Carp", "x": 880, "y": 690 },
+        { "fish": "Mudskipper", "x": 960, "y": 668 },
+        { "fish": "Guppy Fish", "x": 1062, "y": 700 },
+        { "fish": "Gold Fish", "x": 925, "y": 860 },
+        { "fish": "Shrimp", "x": 1040, "y": 850 }
       ]
     },
     "pier": {
@@ -93,12 +93,12 @@
       "pinSize": 46,
       "weights": { "Dragon Fish": 0.7, "Oyster": 1.2, "Crayfish": 18, "Mudskipper": 25, "Guppy Fish": 18, "Shrimp": 35 },
       "spots": [
-        { "fish": "Dragon Fish", "x": 985, "y": 625 },
-        { "fish": "Oyster", "x": 1045, "y": 645 },
-        { "fish": "Crayfish", "x": 1105, "y": 625 },
-        { "fish": "Mudskipper", "x": 838, "y": 740 },
-        { "fish": "Guppy Fish", "x": 838, "y": 805 },
-        { "fish": "Shrimp", "x": 838, "y": 868 }
+        { "fish": "Dragon Fish", "x": 955, "y": 606 },
+        { "fish": "Oyster", "x": 1032, "y": 620 },
+        { "fish": "Crayfish", "x": 1095, "y": 612 },
+        { "fish": "Mudskipper", "x": 815, "y": 705 },
+        { "fish": "Guppy Fish", "x": 822, "y": 790 },
+        { "fish": "Shrimp", "x": 835, "y": 870 }
       ]
     }
   },
@@ -107,48 +107,48 @@
   "areas": [
     {
       "zone": "pier",
-      "label": [ 1062, 590 ],
-      "points": "798,585 1138,585 1138,939 798,939"
+      "label": [938,587],
+      "points": "769,602 1107,572 1158,896 807,939"
     },
     {
       "zone": "deep",
-      "label": [ 626, 325 ],
-      "points": "465,323 787,323 787,607 465,607"
+      "label": [584,402],
+      "points": "464,422 704,382 751,603 503,648"
     },
     {
       "zone": "shallow",
-      "label": [ 622, 170 ],
-      "points": "519,170 726,170 726,284 519,284"
+      "label": [610,182],
+      "points": "492,199 728,165 746,258 510,293"
     },
     {
       "zone": "shallow",
-      "label": [ 356, 322 ],
-      "points": "441,262 478,305 320,439 284,397"
+      "label": [362,357],
+      "points": "281,428 444,286 496,337 336,476"
     },
     {
       "zone": "shallow",
-      "label": [ 928, 243 ],
-      "points": "992,182 1045,235 919,360 867,307"
+      "label": [876,276],
+      "points": "954,213 1019,276 861,406 797,340"
     },
     {
       "zone": "shallow",
-      "label": [ 266, 436 ],
-      "points": "214,428 319,450 275,653 170,630"
+      "label": [283,476],
+      "points": "248,465 318,487 254,635 183,614"
     },
     {
       "zone": "shallow",
-      "label": [ 382, 694 ],
-      "points": "286,654 477,737 437,832 245,753"
+      "label": [344,690],
+      "points": "266,660 423,720 389,788 232,727"
     },
     {
       "zone": "shallow",
-      "label": [ 661, 784 ],
-      "points": "534,728 789,833 745,939 490,834"
+      "label": [637,716],
+      "points": "500,682 774,751 739,872 463,801"
     },
     {
       "zone": "shallow",
-      "label": [ 1001, 795 ],
-      "points": "819,614 955,614 955,652 1124,652 1124,939 877,939 877,715 819,715"
+      "label": [1035,745],
+      "points": "833,637 995,622 1001,666 1120,654 1158,896 889,929 871,778 850,780"
     }
   ],
   "recommendations": {
@@ -157,8 +157,8 @@
     "spots": [
       {"label": "Best spot", "title": "Best Pier Dock spot", "zone": "pier", "x": 1174, "y": 625, "to": [1070, 625], "image": "images/Spots/pier-best.webp", "text": "The most recommended spot at Pier Dock, because it's far from the slimes.", "needs": []},
       {"label": "2nd best", "title": "Second-best Pier Dock spot", "zone": "pier", "x": 846, "y": 954, "to": [846, 825], "image": "images/Spots/pier-second.webp", "text": "The second-best spot for farming at Pier Dock, but be careful of the slimes!", "needs": []},
-      {"label": "Horse trick", "title": "Deep horse trick (advanced)", "zone": "deep", "x": 626, "y": 470, "image": "images/Spots/horse-trick.webp", "text": "A tricky one that needs a horse and a taller character. Center your character on the pointed stone, then turn Shift Lock on and off to do the trick. Once everything is set, turn Shift Lock off so it doesn't move you out of position.", "needs": ["Horse", "Tall character", "Shift Lock"]},
-      {"label": "From boat", "title": "Boat spot into Deep", "zone": "deep", "x": 904, "y": 711, "to": [690, 527], "image": "images/Spots/boat.webp", "text": "You need the Tidecaller Rod for this spot, because lower rods can't cast this far.", "needs": ["Boat", "Tidecaller Rod"]}
+      {"label": "Horse trick", "title": "Deep horse trick (advanced)", "zone": "deep", "x": 607, "y": 515, "image": "images/Spots/horse-trick.webp", "text": "A tricky one that needs a horse and a taller character. Center your character on the pointed stone, then turn Shift Lock on and off to do the trick. Once everything is set, turn Shift Lock off so it doesn't move you out of position.", "needs": ["Horse", "Tall character", "Shift Lock"]},
+      {"label": "From boat", "title": "Boat spot into Deep", "zone": "deep", "x": 904, "y": 711, "to": [655, 545], "image": "images/Spots/boat.webp", "text": "You need the Tidecaller Rod for this spot, because lower rods can't cast this far.", "needs": ["Boat", "Tidecaller Rod"]}
     ]
   }
 }
